@@ -1,263 +1,654 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Healthy Living: 5 Simple Habits for a Better Lifestyle</title>
+    <title>Koleksi Video Viral Terupdate</title>
     <style>
-        /* CSS Reset & Variable */
-        :root {
-            --bg-color: #f4f7f6; /* Warna latar belakang luar blog */
-            --container-bg: #ffffff; /* Latar belakang artikel */
-            --text-color: #333333;
-            --accent-color: #2c3e50;
-            --ad-bg: #f9f9f9;
-            --ad-border: #e0e0e0;
-            --btn-blue: #007bff;
-            --btn-blue-hover: #0056b3;
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+        
+        /* Mencegah scroll saat loading aktif */
+        body.loading-active { overflow: hidden; height: 100vh; }
+        body { background-color: #0b0b0b; color: #fff; padding: 15px; }
+        
+        header { text-align: center; padding: 15px 0; border-bottom: 2px solid #ff0055; margin-bottom: 20px; }
+        header h1 { font-size: 20px; color: #ff0055; text-transform: uppercase; letter-spacing: 1px; }
+        
+        /* ====== LAYAR LOADING MUTER (BURAM TRANSPARAN) ====== */
+        #loading-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(11, 11, 11, 0.6); 
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); 
+            z-index: 99999; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            transition: opacity 0.4s ease;
         }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            padding: 20px 10px;
-        }
-
-        /* Container Layout */
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            background-color: var(--container-bg);
-            padding: 30px 25px;
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-        }
-
-        /* Typography */
-        h1 {
-            font-size: 28px;
-            color: var(--accent-color);
-            line-height: 1.3;
-            margin-bottom: 10px;
-        }
-
-        .meta-info {
-            font-size: 14px;
-            color: #777777;
-            margin-bottom: 20px;
-            border-bottom: 1px solid #eeeeee;
-            padding-bottom: 10px;
-        }
-
-        h2 {
-            font-size: 22px;
-            color: var(--accent-color);
-            margin: 25px 0 15px 0;
-        }
-
-        p {
+        .spinner-loading {
+            width: 55px; height: 55px;
+            border: 5px solid rgba(255, 255, 255, 0.1); 
+            border-top: 5px solid #ff0055;
+            border-radius: 50%; animation: putarSpinner 0.8s linear infinite;
             margin-bottom: 15px;
-            font-size: 16px;
-            text-align: justify;
         }
+        #loading-overlay p { font-size: 14px; color: #fff; font-weight: bold; letter-spacing: 1px; }
+        @keyframes putarSpinner { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
-        /* Image Styling (Zon Selamat & Tidak Tabrak) */
-        .blog-image {
-            width: 100%;
-            height: auto;
-            max-height: 400px;
-            object-fit: cover;
-            border-radius: 6px;
-            margin: 25px 0; /* Memberi jarak atas bawah supaya tidak melanggar teks/iklan */
-            display: block;
-        }
+        /* Wadah Slot Iklan */
+        .slot-iklan-300 { width: 300px; height: 250px; background-color: #161616; margin: 20px auto; display: flex; align-items: center; justify-content: center; border: 1px dashed #333; text-align: center; grid-column: 1 / -1; }
+        
+        /* Grid Galeri Video */
+        .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 15px; max-width: 1000px; margin: 0 auto; }
+        .video-card { background: #141414; border-radius: 8px; overflow: hidden; cursor: pointer; border: 1px solid #222; transition: transform 0.2s, border-color 0.2s; display: flex; flex-direction: column; }
+        .video-card:hover { transform: scale(1.03); border-color: #ff0055; }
+        
+        /* Efek Gambar Blur Otomatis Dalam Card */
+        .thumbnail-container { position: relative; width: 100%; height: 160px; overflow: hidden; background: #000; }
+        .thumbnail-container img { width: 100%; height: 100%; object-fit: cover; filter: blur(12px); transform: scale(1.1); opacity: 0.8; }
+        .play-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 40px; height: 40px; background: rgba(255, 0, 85, 0.95); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 10px rgba(255, 0, 85, 0.5); }
+        .play-btn::after { content: ''; display: block; width: 0; height: 0; border-style: solid; border-width: 8px 0 8px 14px; border-color: transparent transparent transparent #fff; margin-left: 3px; }
+        
+        /* Label Durasi & Kualitas di Atas Thumbnail */
+        .badge-duration { position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.8); color: #fff; font-size: 10px; padding: 2px 5px; border-radius: 3px; font-weight: bold; }
+        .badge-quality { position: absolute; top: 8px; left: 8px; background: #ff0055; color: #fff; font-size: 9px; padding: 1px 4px; border-radius: 3px; font-weight: bold; text-transform: uppercase; }
 
-        .image-caption {
-            text-align: center;
-            font-size: 13px;
-            color: #888888;
-            margin-top: -15px;
-            margin-bottom: 25px;
-            font-style: italic;
-        }
-
-        /* Jarak Selamat Slot Iklan Adsterra */
-        .ad-space {
-            margin: 35px 0; /* Jarak luas bagi memastikan iklan tidak menabrak objek lain */
-            padding: 15px;
-            background-color: var(--ad-bg);
-            border: 2px dashed var(--ad-border);
-            border-radius: 6px;
-            text-align: center;
-            clear: both; /* Mencegah pertembungan elemen melayang (float) */
-        }
-
-        .ad-title {
-            font-size: 11px;
-            color: #999999;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 10px;
-        }
-
-        /* Visual Box Iklan */
-        .ad-banner-728 {
-            width: 100%;
-            max-width: 728px;
-            margin: 0 auto;
-            display: block;
-        }
-
-        .ad-banner-300 {
-            width: 100%;
-            max-width: 300px;
-            margin: 0 auto;
-            display: block;
-        }
-
-        /* Tombol Next Page (Pemicu Smartlink) */
-        .next-page-container {
-            text-align: center;
-            margin: 40px 0 20px 0;
-            clear: both;
-        }
-
-        .btn-next-page {
-            display: inline-block;
-            background-color: var(--btn-blue);
-            color: #ffffff;
-            font-size: 18px;
-            font-weight: bold;
-            padding: 14px 40px;
-            text-decoration: none;
-            border-radius: 30px;
-            box-shadow: 0 4px 6px rgba(0, 123, 255, 0.2);
-            transition: all 0.2s ease-in-out;
-            cursor: pointer;
-            border: none;
-        }
-
-        .btn-next-page:hover {
-            background-color: var(--btn-blue-hover);
-            box-shadow: 0 6px 12px rgba(0, 123, 255, 0.3);
-            transform: translateY(-2px);
-        }
-
-        .btn-next-page:active {
-            transform: translateY(1px);
-        }
-
-        /* Responsif Mobile */
-        @media (max-width: 600px) {
-            h1 { font-size: 24px; }
-            h2 { font-size: 19px; }
-            .btn-next-page {
-                width: 100%;
-                padding: 12px 20px;
-                font-size: 16px;
-            }
-        }
+        /* Informasi Video */
+        .video-info { padding: 10px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
+        .video-title { font-size: 12.5px; font-weight: bold; line-height: 1.4; color: #e0e0e0; height: 36px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; margin-bottom: 8px; }
+        
+        /* Bar Kreatif Data Meta */
+        .video-meta-details { display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; color: #888; margin-bottom: 10px; }
+        .meta-left { display: flex; flex-direction: column; gap: 2px; }
+        
+        /* Tombol Aksi Nonton Mikro */
+        .watch-now-action { width: 100%; text-align: center; background: #222; color: #ff0055; font-size: 11px; font-weight: bold; padding: 6px 0; border-radius: 4px; border: 1px solid #333; transition: background 0.2s, color 0.2s; }
+        .video-card:hover .watch-now-action { background: #ff0055; color: #fff; border-color: #ff0055; }
     </style>
 </head>
-<body>
+<body class="loading-active">
 
-    <div class="container">
-        <h1>5 Simple Daily Habits for a Healthier and Happier Life</h1>
-        <div class="meta-info">
-            By John Doe | Published on June 29, 2026 | Category: Lifestyle
-        </div>
+    <!-- ====== LAYAR LOADING BURAM (OTOMATIS HILANG 3 DETIK) ====== -->
+    <div id="loading-overlay">
+        <div class="spinner-loading"></div>
+        <p>...MEMUAT...</p>
+    </div>
 
-        <div class="ad-space">
-            <div class="ad-title">Advertisement</div>
-            <div class="ad-banner-728"></div><script>
-  atOptions = {
-    'key' : '5d0ee537661994dd6f2ca960d890d37e',
-    'format' : 'iframe',
-    'height' : 250,
-    'width' : 300,
-    'params' : {}
-  };
-</script>
-<script src="https://www.highperformanceformat.com/5d0ee537661994dd6f2ca960d890d37e/invoke.js"></script>
-            </div>
-        </div>
+    <header>
+        <h1>Media Player Premium</h1>
+    </header>
 
-        <p>Maintaining a healthy lifestyle doesn't always require massive, exhausting life overhauls. In fact, lasting wellness usually stems from small, sustainable choices we make every single day. By implementing a few easy adjustments to your morning and evening routines, you can dramatically boost your energy levels and mental clarity.</p>
+    <!-- ====== GALERI VIDEO VIRAL (24 VIDEO DENGAN POSISI IKLAN BARU) ====== -->
+    <div class="video-grid">
         
-        <p>In this quick guide, we will explore five practical habits that anyone can start today. These methods are backed by science and designed to fit into even the busiest schedules.</p>
-
-        <img class="blog-image" src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=800&q=80" alt="Person meditating calmly indoors">
-        <div class="image-caption">Finding a quiet moment for mindfulness can set a positive tone for the entire day.</div>
-
-        <h2>1. Prioritize Morning Hydration</h2>
-        <p>Before you reach for that morning cup of coffee, drink a full glass of water. After seven to eight hours of sleep, your body is naturally dehydrated. Rehydrating first thing in the morning fires up your metabolism, helps your body flush out toxins, and provides your brain with the hydration it needs to stay sharp and focused.</p>
-
-        <h2>2. Move Your Body for 15 Minutes</h2>
-        <p>You don't need to spend hours at the gym to reap the benefits of exercise. A quick 15-minute brisk walk, a yoga session, or simple bodyweight stretches can get your blood flowing and release endorphins. This small investment of time pays off by improving your mood and stamina throughout the day.</p>
-
-        <div class="ad-space">
-            <div class="ad-title">Sponsored Content</div>
-            <div class="ad-banner-300">
-<script>
-  atOptions = {
-    'key' : '5d0ee537661994dd6f2ca960d890d37e',
-    'format' : 'iframe',
-    'height' : 250,
-    'width' : 300,
-    'params' : {}
-  };
-</script>
-<script src="https://www.highperformanceformat.com/5d0ee537661994dd6f2ca960d890d37e/invoke.js"></script>
+        <!-- Video 1 -->
+        <div class="video-card" onclick="bukaLinkCPA()">
+            <div class="thumbnail-container">
+                <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500" alt="Video 1">
+                <div class="play-btn"></div>
+                <div class="badge-quality">HD</div>
+                <div class="badge-duration">08:24</div>
+            </div>
+            <div class="video-info">
+                <div class="video-title">Viral skandal terbaru anak sma yang lagi rame di twitter jumat ini...</div>
+                <div class="video-meta-details">
+                    <div class="meta-left">
+                        <span>👁️ 1.2M ditonton</span>
+                        <span>🕒 2 jam yang lalu</span>
+                    </div>
+                    <div>⭐ 4.8</div>
+                </div>
+                <div class="watch-now-action">PUTAR VIDEO</div>
             </div>
         </div>
 
-        <h2>3. Practice Mindful Eating</h2>
-        <p>With our busy lives, it is easy to eat while scrolling through social media or watching television. However, distracted eating often leads to overeating and poor digestion. Try to dedicate at least one meal a day to mindful eating. Pay attention to the flavors, chew slowly, and listen to your body's hunger and fullness cues.</p>
-
-        <img class="blog-image" src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=800&q=80" alt="Healthy balanced meal plate">
-        <div class="image-caption">A balanced meal filled with whole foods fuels both your body and mind.</div>
-
-        <h2>4. Disconnect Before Sleep</h2>
-        <p>The blue light emitted by smartphones, tablets, and computers interferes with the production of melatonin, a hormone necessary for deep sleep. Establish a digital curfew by turning off all screens at least 30 to 60 minutes before bed. Replace screen time with reading a physical book, journaling, or listening to relaxing music.</p>
-
-        <h2>5. Cultivate Daily Gratitude</h2>
-        <p>Mental health is just as critical as physical health. Take two minutes every evening to write down three things you are grateful for. This simple practice shifts your focus from what is lacking in your life to the abundance that is already present, promoting lower stress levels and better emotional resilience.</p>
-
-        <h2>Conclusion</h2>
-        <p>Transforming your health is a journey of small steps. You do not have to master all five habits overnight. Pick one or two that resonate with you the most, practice them consistently, and watch how your life improves. Remember, consistency beats intensity every time.</p>
-
-        <div class="ad-space">
-            <div class="ad-title">Advertisement</div>
-            <div class="ad-banner-728">
-<script>
-  atOptions = {
-    'key' : '5d0ee537661994dd6f2ca960d890d37e',
-    'format' : 'iframe',
-    'height' : 250,
-    'width' : 300,
-    'params' : {}
-  };
-</script>
-<script src="https://www.highperformanceformat.com/5d0ee537661994dd6f2ca960d890d37e/invoke.js"></script>
+        <!-- Video 2 -->
+        <div class="video-card" onclick="bukaLinkCPA()">
+            <div class="thumbnail-container">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500" alt="Video 2">
+                <div class="play-btn"></div>
+                <div class="badge-quality">Full HD</div>
+                <div class="badge-duration">14:10</div>
+            </div>
+            <div class="video-info">
+                <div class="video-title">Gak nyangka banget selebgram inisial A klarifikasi full durasi...</div>
+                <div class="video-meta-details">
+                    <div class="meta-left">
+                        <span>👁️ 856K ditonton</span>
+                        <span>🕒 4 jam yang lalu</span>
+                    </div>
+                    <div>⭐ 4.7</div>
+                </div>
+                <div class="watch-now-action">PUTAR VIDEO</div>
             </div>
         </div>
 
-        <div class="next-page-container">
-            <a href="https://www.effectivecpmnetwork.com/c563x8pj?key=b898a2f6c182054e0e6245863a772137" class="btn-next-page" target="_blank">Next Page &raquo;</a>
+        <!-- Video 3 -->
+        <div class="video-card" onclick="bukaLinkCPA()">
+            <div class="thumbnail-container">
+                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=500" alt="Video 3">
+                <div class="play-btn"></div>
+                <div class="badge-quality">HD</div>
+                <div class="badge-duration">05:45</div>
+            </div>
+            <div class="video-info">
+                <div class="video-title">Rekaman cctv hotel berdarah yang lagi viral beneran tanpa sensor...</div>
+                <div class="video-meta-details">
+                    <div class="meta-left">
+                        <span>👁️ 2.4M ditonton</span>
+                        <span>🕒 1 jam yang lalu</span>
+                    </div>
+                    <div>⭐ 4.9</div>
+                </div>
+                <div class="watch-now-action">PUTAR VIDEO</div>
+            </div>
+        </div>
+
+        <!-- ====== SLOT IKLAN 1 (PINDAH DI BAWAH VIDEO KE-3) ====== -->
+        <div id="iklan-atas" class="slot-iklan-300">
+            <script>
+                atOptions = {
+                    'key' : '5d0ee537661994dd6f2ca960d890d37e',
+                    'format' : 'iframe',
+                    'height' : 250,
+                    'width' : 300,
+                    'params' : {}
+                };
+            </script>
+            <script src="https://www.highperformanceformat.com/5d0ee537661994dd6f2ca960d890d37e/invoke.js"></script>
+        </div>
+
+        <!-- Video 4 -->
+        <div class="video-card" onclick="bukaLinkCPA()">
+            <div class="thumbnail-container">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500" alt="Video 4">
+                <div class="play-btn"></div>
+                <div class="badge-quality">Blueray</div>
+                <div class="badge-duration">22:15</div>
+            </div>
+            <div class="video-info">
+                <div class="video-title">Detik-detik penggrebekan basah di kos-kosan viral tiktok terbaru...</div>
+                <div class="video-meta-details">
+                    <div class="meta-left">
+                        <span>👁️ 432K ditonton</span>
+                        <span>🕒 6 jam yang lalu</span>
+                    </div>
+                    <div>⭐ 4.6</div>
+                </div>
+                <div class="watch-now-action">PUTAR VIDEO</div>
+            </div>
+        </div>
+
+        <!-- Video 5 -->
+        <div class="video-card" onclick="bukaLinkCPA()">
+            <div class="thumbnail-container">
+                <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=500" alt="Video 5">
+                <div class="play-btn"></div>
+                <div class="badge-quality">HD</div>
+                <div class="badge-duration">11:02</div>
+            </div>
+            <div class="video-info">
+                <div class="video-title">Terciduk lagi live malah lupa matiin kamera durasi 5 menit...</div>
+                <div class="video-meta-details">
+                    <div class="meta-left">
+                        <span>👁️ 912K ditonton</span>
+                        <span>🕒 3 jam yang lalu</span>
+                    </div>
+                    <div>⭐ 4.7</div>
+                </div>
+                <div class="watch-now-action">PUTAR VIDEO</div>
+            </div>
+        </div>
+
+        <!-- Video 6 -->
+        <div class="video-card" onclick="bukaLinkCPA()">
+            <div class="thumbnail-container">
+                <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=500" alt="Video 6">
+                <div class="play-btn"></div>
+                <div class="badge-quality">Full HD</div>
+                <div class="badge-duration">18:40</div>
+            </div>
+            <div class="video-info">
+                <div class="video-title">Link asli adek jilbab pink viral di hutan pinus yang dicari netizen...</div>
+                <div class="video-meta-details">
+                    <div class="meta-left">
+                        <span>👁️ 3.1M ditonton</span>
+                        <span>🕒 30 mnt yang lalu</span>
+                    </div>
+                    <div>⭐ 4.9</div>
+                </div>
+                <div class="watch-now-action">PUTAR VIDEO</div>
+            </div>
+        </div>
+
+        <!-- Video 7 -->
+        <div class="video-card" onclick="bukaLinkCPA()">
+            <div class="thumbnail-container">
+                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=500" alt="Video 7">
+                <div class="play-btn"></div>
+                <div class="badge-quality">HD</div>
+                <div class="badge-duration">07:50</div>
+            </div>
+            <div class="video-info">
+                <div class="video-title">Kumpulan video l1ve bar-bar seleb tiktok yang lagi anget malam ini...</div>
+                <div class="video-meta-details">
+                    <div class="meta-left">
+                        <span>👁️ 789K ditonton</span>
+                        <span>🕒 5 jam yang lalu</span>
+                    </div>
+                    <div>⭐ 4.5</div>
+                </div>
+                <div class="watch-now-action">PUTAR VIDEO</div>
+            </div>
+        </div>
+
+        <!-- Video 8 -->
+        <div class="video-card" onclick="bukaLinkCPA()">
+            <div class="thumbnail-container">
+                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=500" alt="Video 8">
+                <div class="play-btn"></div>
+                <div class="badge-quality">4K</div>
+                <div class="badge-duration">13:00</div>
+            </div>
+            <div class="video-info">
+                <div class="video-title">Skandal menggemparkan ruang guru kosong part 2 full hd...</div>
+                <div class="video-meta-details">
+                    <div class="meta-left">
+                        <span>👁️ 1.5M ditonton</span>
+                        <span>🕒 1 hari yang lalu</span>
+                    </div>
+                    <div>⭐ 4.8</div>
+                </div>
+                <div class="watch-now-action">PUTAR VIDEO</div>
+            </div>
+        </div>
+
+        <!-- Video 9 -->
+        <div class="video-card" onclick="bukaLinkCPA()">
+            <div class="thumbnail-container">
+                <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=500" alt="Video 9">
+                <div class="play-btn"></div>
+                <div class="badge-quality">HD</div>
+                <div class="badge-duration">09:12</div>
+            </div>
+            <div class="video-info">
+                <div class="video-title">Eksklusif! Rekaman di dalam mobil mewah yang lagi heboh medsos...</div>
+                <div class="video-meta-details">
+                    <div class="meta-left">
+                        <span>👁️ 620K ditonton</span>
+                        <span>🕒 7 jam yang lalu</span>
+                    </div>
+                    <div>⭐ 4.6</div>
+                </div>
+                <div class="watch-now-action">PUTAR VIDEO</div>
+            </div>
+        </div>
+
+        <!-- Video 10 -->
+        <div class="video-card" onclick="bukaLinkCPA()">
+            <div class="thumbnail-container">
+                <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=500" alt="Video 10">
+                <div class="play-btn"></div>
+                <div class="badge-quality">HD</div>
+                <div class="badge-duration">16:04</div>
+            </div>
+            <div class="video-info">
+                <div class="video-title">Artis inisial R keciduk di apartemen, netizen berburu link download...</div>
+                <div class="video-meta-details">
+                    <div class="meta-left">
+                        <span>👁️ 1.8M ditonton</span>
+                        <span>🕒 12 jam yang lalu</span>
+                    </div>
+                    <div>⭐ 4.8</div>
+                </div>
+                <div class="watch-now-action">PUTAR VIDEO</div>
+            </div>
+        </div>
+
+        <!-- Video 11 -->
+        <div class="video-card" onclick="bukaLinkCPA()">
+            <div class="thumbnail-container">
+                <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500" alt="Video 11">
+                <div class="play-btn"></div>
+                <div class="badge-quality">Full HD</div>
+                <div class="badge-duration">12:00</div>
+            </div>
+            <div class="video-info">
+                <div class="video-title">Durasi 12 menit full cewe hits bandung yang viral di tele terbaru...</div>
+                <div class="video-meta-details">
+                    <div class="meta-left">
+                        <span>👁️ 950K ditonton</span>
+                        <span>🕒 8 jam yang lalu</span>
+                    </div>
+                    <div>⭐ 4.7</div>
+                </div>
+                <div class="watch-now-action">PUTAR VIDEO</div>
+            </div>
+        </div>
+
+        <!-- Video 12 -->
+        <div class="video-card" onclick="bukaLinkCPA()">
+            <div class="thumbnail-container">
+                <img src="https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=500" alt="Video 12">
+                <div class="play-btn"></div>
+                <div class="badge-quality">HD</div>
+                <div class="badge-duration">04:30</div>
+            </div>
+            <div class="video-info">
+                <div class="video-title">Kasus terbaru anak kuliahan lupa matikan microfon pas kelas zoom...</div>
+                <div class="video-meta-details">
+                    <div class="meta-left">
+                        <span>👁️ 510K ditonton</span>
+                        <span>🕒 9 jam yang lalu</span>
+                    </div>
+                    <div>⭐ 4.4</div>
+                </div>
+                <div class="watch-now-action">PUTAR VIDEO</div>
+            </div>
+        </div>
+
+        <!-- ====== SLOT IKLAN 2 (TENGAH GRID SETELAH VIDEO 12) ====== -->
+        <div id="iklan-tengah" class="slot-iklan-300">
+            <script>
+                atOptions = {
+                    'key' : '5d0ee537661994dd6f2ca960d890d37e',
+                    'format' : 'iframe',
+                    'height' : 250,
+                    'width' : 300,
+                    'params' : {}
+                };
+            </script>
+            <script src="https://www.highperformanceformat.com/5d0ee537661994dd6f2ca960d890d37e/invoke.js"></script>
+        </div>
+
+        <!-- Video 13 -->
+        <div class="video-card" onclick="bukaLinkCPA()">
+            <div class="thumbnail-container">
+                <img src="https://images.unsplash.com/photo-1521119989659-a83eee488004?w=500" alt="Video 13">
+                <div class="play-btn"></div>
+                <div class="badge-quality">Full HD</div>
+                <div class="badge-duration">06:15</div>
+            </div>
+            <div class="video-info">
+                <div class="video-title">Tiktokers hits jakarta keciduk live subuh-subuh parah banget...</div>
+                <div class="video-meta-details">
+                    <div class="meta-left">
+                        <span>👁️ 1.1M ditonton</span>
+                        <span>🕒 10 jam yang lalu</span>
+                    </div>
+                    <div>⭐ 4.6</div>
+                </div>
+                <div class="watch-now-action">PUTAR VIDEO</div>
+            </div>
+        </div>
+
+        <!-- Video 14 -->
+        <div class="video-card" onclick="bukaLinkCPA()">
+            <div class="thumbnail-container">
+                <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=500" alt="Video 14">
+                <div class="play-btn"></div>
+                <div class="badge-quality">4K</div>
+                <div class="badge-duration">25:30</div>
+            </div>
+            <div class="video-info">
+                <div class="video-title">Bocor rekaman tersembunyi villa bali selebgram kpop lokal...</div>
+                <div class="video-meta-details">
+                    <div class="meta-left">
+                        <span>👁️ 2.7M ditonton</span>
+                        <span>🕒 13 jam yang lalu</span>
+                    </div>
+                    <div>⭐ 4.9</div>
+                </div>
+                <div class="watch-now-action">PUTAR VIDEO</div>
+            </div>
+        </div>
+
+        <!-- Video 15 -->
+        <div class="video-card" onclick="bukaLinkCPA()">
+            <div class="thumbnail-container">
+                <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=500" alt="Video 15">
+                <div class="play-btn"></div>
+                <div class="badge-quality">HD</div>
+                <div class="badge-duration">10:45</div>
+            </div>
+            <div class="video-info">
+                <div class="video-title">Viral ojol temukan Hp penumpang isinya video skandal pemilik...</div>
+                <div class="video-meta-details">
+                    <div class="meta-left">
+                        <span>👁️ 890K ditonton</span>
+                        <span>🕒 15 jam yang lalu</span>
+                    </div>
+                    <div>⭐ 4.6</div>
+                </div>
+                <div class="watch-now-action">PUTAR VIDEO</div>
+            </div>
+        </div>
+
+        <!-- Video 16 -->
+        <div class="video-card" onclick="bukaLinkCPA()">
+            <div class="thumbnail-container">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500" alt="Video 16">
+                <div class="play-btn"></div>
+                <div class="badge-quality">HD</div>
+                <div class="badge-duration">08:14</div>
+            </div>
+            <div class="video-info">
+                <div class="video-title">Selingkuh dengan bos sendiri, karyawan magang nangis digerebek...</div>
+                <div class="video-meta-details">
+                    <div class="meta-left">
+                        <span>👁️ 1.3M ditonton</span>
+                        <span>🕒 11 jam yang lalu</span>
+                    </div>
+                    <div>⭐ 4.7</div>
+                </div>
+                <div class="watch-now-action">PUTAR VIDEO</div>
+            </div>
+        </div>
+
+        <!-- Video 17 -->
+        <div class="video-card" onclick="bukaLinkCPA()">
+            <div class="thumbnail-container">
+                <img src="https://images.unsplash.com/photo-1496440737103-cd596325d314?w=500" alt="Video 17">
+                <div class="play-btn"></div>
+                <div class="badge-quality">Full HD</div>
+                <div class="badge-duration">15:00</div>
+            </div>
+            <div class="video-info">
+                <div class="video-title">Model majalah dewasa klarifikasi video hotel surabaya full hd...</div>
+                <div class="video-meta-details">
+                    <div class="meta-left">
+                        <span>👁️ 1.6M ditonton</span>
+                        <span>🕒 18 jam yang lalu</span>
+                    </div>
+                    <div>⭐ 4.8</div>
+                </div>
+                <div class="watch-now-action">PUTAR VIDEO</div>
+            </div>
+        </div>
+
+        <!-- Video 18 -->
+        <div class="video-card" onclick="bukaLinkCPA()">
+            <div class="thumbnail-container">
+                <img src="https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?w=500" alt="Video 18">
+                <div class="play-btn"></div>
+                <div class="badge-quality">HD</div>
+                <div class="badge-duration">31:12</div>
+            </div>
+            <div class="video-info">
+                <div class="video-title">Link download grup privat premium bocor, isinya anak hits smp...</div>
+                <div class="video-meta-details">
+                    <div class="meta-left">
+                        <span>👁️ 3.4M ditonton</span>
+                        <span>🕒 20 jam yang lalu</span>
+                    </div>
+                    <div>⭐ 4.9</div>
+                </div>
+                <div class="watch-now-action">PUTAR VIDEO</div>
+            </div>
+        </div>
+
+        <!-- Video 19 -->
+        <div class="video-card" onclick="bukaLinkCPA()">
+            <div class="thumbnail-container">
+                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=500" alt="Video 19">
+                <div class="play-btn"></div>
+                <div class="badge-quality">HD</div>
+                <div class="badge-duration">05:20</div>
+            </div>
+            <div class="video-info">
+                <div class="video-title">Ketahuan pacaran di rooftop mall siang hari, direkam pengunjung...</div>
+                <div class="video-meta-details">
+                    <div class="meta-left">
+                        <span>👁️ 720K ditonton</span>
+                        <span>🕒 22 jam yang lalu</span>
+                    </div>
+                    <div>⭐ 4.5</div>
+                </div>
+                <div class="watch-now-action">PUTAR VIDEO</div>
+            </div>
+        </div>
+
+        <!-- Video 20 -->
+        <div class="video-card" onclick="bukaLinkCPA()">
+            <div class="thumbnail-container">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500" alt="Video 20">
+                <div class="play-btn"></div>
+                <div class="badge-quality">4K</div>
+                <div class="badge-duration">19:45</div>
+            </div>
+            <div class="video-info">
+                <div class="video-title">Gadis tercantik di desa x bikin heboh karena live tanpa busana...</div>
+                <div class="video-meta-details">
+                    <div class="meta-left">
+                        <span>👁️ 2.1M ditonton</span>
+                        <span>🕒 1 hari yang lalu</span>
+                    </div>
+                    <div>⭐ 4.8</div>
+                </div>
+                <div class="watch-now-action">PUTAR VIDEO</div>
+            </div>
+        </div>
+
+        <!-- Video 21 -->
+        <div class="video-card" onclick="bukaLinkCPA()">
+            <div class="thumbnail-container">
+                <img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?w=500" alt="Video 21">
+                <div class="play-btn"></div>
+                <div class="badge-quality">Full HD</div>
+                <div class="badge-duration">42:10</div>
+            </div>
+            <div class="video-info">
+                <div class="video-title">Skandal pramugari maskapai terkenal durasi panjang dicari netizen...</div>
+                <div class="video-meta-details">
+                    <div class="meta-left">
+                        <span>👁️ 4.2M ditonton</span>
+                        <span>🕒 2 hari yang lalu</span>
+                    </div>
+                    <div>⭐ 4.9</div>
+                </div>
+                <div class="watch-now-action">PUTAR VIDEO</div>
+            </div>
+        </div>
+
+        <!-- Video 22 -->
+        <div class="video-card" onclick="bukaLinkCPA()">
+            <div class="thumbnail-container">
+                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=500" alt="Video 22">
+                <div class="play-btn"></div>
+                <div class="badge-quality">HD</div>
+                <div class="badge-duration">03:50</div>
+            </div>
+            <div class="video-info">
+                <div class="video-title">Kamera cctv tersembunyi ruang ganti pakaian mall viral twitter...</div>
+                <div class="video-meta-details">
+                    <div class="meta-left">
+                        <span>👁️ 1.9M ditonton</span>
+                        <span>🕒 1 hari yang lalu</span>
+                    </div>
+                    <div>⭐ 4.6</div>
+                </div>
+                <div class="watch-now-action">PUTAR VIDEO</div>
+            </div>
+        </div>
+
+        <!-- Video 23 -->
+        <div class="video-card" onclick="bukaLinkCPA()">
+            <div class="thumbnail-container">
+                <img src="https://images.unsplash.com/photo-1554151228-14d9def656e4?w=500" alt="Video 23">
+                <div class="play-btn"></div>
+                <div class="badge-quality">HD</div>
+                <div class="badge-duration">07:15</div>
+            </div>
+            <div class="video-info">
+                <div class="video-title">Kasus viral selebgram bali di pantai malam hari part 3...</div>
+                <div class="video-meta-details">
+                    <div class="meta-left">
+                        <span>👁️ 840K ditonton</span>
+                        <span>🕒 2 hari yang lalu</span>
+                    </div>
+                    <div>⭐ 4.4</div>
+                </div>
+                <div class="watch-now-action">PUTAR VIDEO</div>
+            </div>
+        </div>
+
+        <!-- Video 24 -->
+        <div class="video-card" onclick="bukaLinkCPA()">
+            <div class="thumbnail-container">
+                <img src="https://images.unsplash.com/photo-1548142813-c348350df52b?w=500" alt="Video 24">
+                <div class="play-btn"></div>
+                <div class="badge-quality">Full HD</div>
+                <div class="badge-duration">55:00</div>
+            </div>
+            <div class="video-info">
+                <div class="video-title">Koleksi rangkuman video viral paling dicari selama seminggu ini...</div>
+                <div class="video-meta-details">
+                    <div class="meta-left">
+                        <span>👁️ 5.5M ditonton</span>
+                        <span>🕒 3 hari yang lalu</span>
+                    </div>
+                    <div>⭐ 4.9</div>
+                </div>
+                <div class="watch-now-action">PUTAR VIDEO</div>
+            </div>
         </div>
 
     </div>
 
-<script src="https://pl30265997.effectivecpmnetwork.com/fb/0b/e6/fb0be6305c2093e28a1ddc1f70b7a9ef.js"></script>
+    <!-- ====== SLOT IKLAN 3 (BAWAH) ====== -->
+    <div id="iklan-asli" class="slot-iklan-300">
+        <script>
+            atOptions = {
+                'key' : '5d0ee537661994dd6f2ca960d890d37e',
+                'format' : 'iframe',
+                'height' : 250,
+                'width' : 300,
+                'params' : {}
+            };
+        </script>
+        <script src="https://www.highperformanceformat.com/5d0ee537661994dd6f2ca960d890d37e/invoke.js"></script>
+    </div>
 
+    <script>
+        // PENGATURAN LINK UTAMA (Masukkan link Blog 2 atau Smartlink kamu disini)
+        const linkTujuanUtama = "https://fluffy-halva-e6e175.netlify.app/";
+
+        function bukaLinkCPA() {
+            window.location.href = linkTujuanUtama;
+        }
+
+        // PENGATURAN WAKTU LOADING (3000 = 3 detik)
+        window.addEventListener('DOMContentLoaded', function() {
+            setTimeout(function() {
+                const overlay = document.getElementById('loading-overlay');
+                overlay.style.opacity = '0';
+                setTimeout(function() {
+                    overlay.style.display = 'none';
+                    document.body.classList.remove('loading-active');
+                }, 400);
+            }, 3000); 
+        });
+    </script>
+
+    <!-- ====== SLOT IKLAN SOCIAL BAR ADSTERRA ====== -->
+    <script src="https://pl30265997.effectivecpmnetwork.com/fb/0b/e6/fb0be6305c2093e28a1ddc1f70b7a9ef.js"></script>
 
 </body>
 </html>
