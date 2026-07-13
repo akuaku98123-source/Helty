@@ -20,264 +20,99 @@
     font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     min-height:100vh;
     background:linear-gradient(135deg,var(--bg1),var(--bg2));
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:20px;
+    display:flex; align-items:center; justify-content:center; padding:20px;
   }
-  .app{
-    width:100%;
-    max-width:640px;
-  }
-
-  /* ===== START SCREEN ===== */
-  .card{
-    background:var(--card);
-    border-radius:18px;
-    padding:36px 28px;
-    box-shadow:0 20px 50px rgba(0,0,0,0.35);
-    text-align:center;
-  }
-  .brain-icon{
+.app{ width:100%; max-width:640px; }
+.card{ background:var(--card); border-radius:18px; padding:36px 28px; box-shadow:0 20px 50px rgba(0,0,0,0.35); text-align:center; }
+.brain-icon{
     width:90px;height:90px;margin:0 auto 18px;
     background:linear-gradient(135deg,var(--primary),var(--accent));
-    border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    font-size:44px;
-    box-shadow:0 8px 20px rgba(108,92,231,0.4);
+    border-radius:50%; display:flex;align-items:center;justify-content:center;
+    font-size:44px; box-shadow:0 8px 20px rgba(108,92,231,0.4);
   }
-  h1{
-    color:var(--text);
-    font-size:26px;
-    margin-bottom:10px;
-  }
-  .subtitle{
-    color:var(--muted);
-    font-size:15px;
-    line-height:1.6;
-    margin-bottom:22px;
-  }
-  .info-box{
-    background:#f4f3ff;
-    border-radius:12px;
-    padding:16px;
-    text-align:left;
-    margin-bottom:26px;
-  }
-  .info-box p{
-    font-size:14px;
-    color:#444;
-    margin-bottom:6px;
-    display:flex;
-    align-items:center;
-    gap:8px;
-  }
-  .btn{
+  h1{ color:var(--text); font-size:26px; margin-bottom:10px; }
+.subtitle{ color:var(--muted); font-size:15px; line-height:1.6; margin-bottom:22px; }
+.info-box{ background:#f4f3ff; border-radius:12px; padding:16px; text-align:left; margin-bottom:26px; }
+.info-box p{ font-size:14px; color:#444; margin-bottom:6px; display:flex; align-items:center; gap:8px; }
+.btn{
     background:linear-gradient(135deg,var(--primary),var(--primary-dark));
-    color:#fff;
-    border:none;
-    padding:15px 36px;
-    font-size:16px;
-    font-weight:600;
-    border-radius:50px;
-    cursor:pointer;
-    transition:transform .15s ease, box-shadow .15s ease;
-    box-shadow:0 10px 25px rgba(108,92,231,0.45);
+    color:#fff; border:none; padding:15px 36px; font-size:16px; font-weight:600;
+    border-radius:50px; cursor:pointer; transition:transform.15s ease, box-shadow.15s ease;
+    box-shadow:0 10px 25px rgba(108,92,231,0.45); margin:6px; text-decoration:none; display:inline-block;
   }
-  .btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(108,92,231,0.55);}
-  .btn:active{transform:translateY(0);}
-  .btn:disabled{opacity:.5;cursor:not-allowed;transform:none;}
-
-  /* ===== QUIZ SCREEN ===== */
-  .quiz-card{
-    background:var(--card);
-    border-radius:18px;
-    padding:26px;
-    box-shadow:0 20px 50px rgba(0,0,0,0.35);
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(108,92,231,0.55);}
+.btn:active{transform:translateY(0);}
+.quiz-card{ background:var(--card); border-radius:18px; padding:26px; box-shadow:0 20px 50px rgba(0,0,0,0.35); }
+.progress-wrap{ display:flex;align-items:center;gap:12px;margin-bottom:20px; }
+.progress-bar{ flex:1;height:8px;background:#eee;border-radius:6px;overflow:hidden; }
+.progress-fill{ height:100%;background:linear-gradient(90deg,var(--primary),var(--accent)); width:0%;transition:width.35s ease; }
+.progress-label{ font-size:13px;color:var(--muted);white-space:nowrap;font-weight:600; }
+.q-number{ color:var(--primary); font-weight:700; font-size:13px; letter-spacing:1px; text-transform:uppercase; margin-bottom:6px; }
+.q-text{ font-size:19px; color:var(--text); margin-bottom:18px; line-height:1.5; }
+.q-image{ display:flex;justify-content:center;align-items:center; background:#f8f8ff; border-radius:14px; padding:14px; margin-bottom:20px; }
+.q-image svg{max-width:100%;height:auto;}
+.options{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.option{
+    background:#f4f3ff; border:2px solid transparent; border-radius:12px; padding:14px 10px;
+    font-size:15px; font-weight:600; color:var(--text); cursor:pointer; transition:all.15s ease; text-align:center;
   }
-  .progress-wrap{
-    display:flex;align-items:center;gap:12px;margin-bottom:20px;
+.option:hover{ border-color:var(--primary); background:#ece9ff; }
+.option.selected{ background:var(--primary); color:#fff; }
+.ad-slot{
+    margin:22px auto 4px; width:300px; max-width:100%; min-height:250px;
+    background:#f0f0f5; border:1px dashed #c9c6e8; border-radius:10px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    color:#9a97b8; font-size:12px; text-align:center; padding:6px;
   }
-  .progress-bar{
-    flex:1;height:8px;background:#eee;border-radius:6px;overflow:hidden;
+.loading-overlay{
+    position:fixed; inset:0; background:rgba(30,20,70,0.75); display:none;
+    align-items:center; justify-content:center; z-index:999; flex-direction:column; gap:18px;
   }
-  .progress-fill{
-    height:100%;background:linear-gradient(90deg,var(--primary),var(--accent));
-    width:0%;transition:width .35s ease;
-  }
-  .progress-label{
-    font-size:13px;color:var(--muted);white-space:nowrap;font-weight:600;
-  }
-  .q-number{
-    color:var(--primary);
-    font-weight:700;
-    font-size:13px;
-    letter-spacing:1px;
-    text-transform:uppercase;
-    margin-bottom:6px;
-  }
-  .q-text{
-    font-size:19px;
-    color:var(--text);
-    margin-bottom:18px;
-    line-height:1.5;
-  }
-  .q-image{
-    display:flex;justify-content:center;align-items:center;
-    background:#f8f8ff;
-    border-radius:14px;
-    padding:14px;
-    margin-bottom:20px;
-  }
-  .q-image svg{max-width:100%;height:auto;}
-  .options{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:12px;
-  }
-  .option{
-    background:#f4f3ff;
-    border:2px solid transparent;
-    border-radius:12px;
-    padding:14px 10px;
-    font-size:15px;
-    font-weight:600;
-    color:var(--text);
-    cursor:pointer;
-    transition:all .15s ease;
-    text-align:center;
-  }
-  .option:hover{
-    border-color:var(--primary);
-    background:#ece9ff;
-  }
-  .option.selected{
-    background:var(--primary);
-    color:#fff;
-  }
-
-  /* ===== AD SLOT ===== */
-  .ad-slot{
-    margin:22px auto 4px;
-    width:300px;
-    max-width:100%;
-    min-height:250px;
-    background:#f0f0f5;
-    border:1px dashed #c9c6e8;
-    border-radius:10px;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    color:#9a97b8;
-    font-size:12px;
-    text-align:center;
-    padding:6px;
-  }
-  .ad-slot span{
-    font-size:11px;
-    text-transform:uppercase;
-    letter-spacing:1px;
-    margin-bottom:4px;
-    color:#b4b1d6;
-  }
-
-  /* ===== LOADING OVERLAY ===== */
-  .loading-overlay{
-    position:fixed;
-    inset:0;
-    background:rgba(30,20,70,0.75);
-    display:none;
-    align-items:center;
-    justify-content:center;
-    z-index:999;
-    flex-direction:column;
-    gap:18px;
-  }
-  .loading-overlay.active{display:flex;}
-  .spinner{
-    width:60px;height:60px;
-    border:6px solid rgba(255,255,255,0.25);
-    border-top-color:var(--accent);
-    border-radius:50%;
-    animation:spin 0.9s linear infinite;
+.loading-overlay.active{display:flex;}
+.spinner{
+    width:60px;height:60px; border:6px solid rgba(255,255,255,0.25);
+    border-top-color:var(--accent); border-radius:50%; animation:spin 0.9s linear infinite;
   }
   @keyframes spin{to{transform:rotate(360deg);}}
-  .loading-text{
-    color:#fff;
-    font-size:15px;
-    font-weight:600;
-    letter-spacing:.5px;
-  }
+.loading-text{ color:#fff; font-size:15px; font-weight:600; letter-spacing:.5px; }
 
-  /* ===== RESULT SCREEN ===== */
-  .result-score{
-    font-size:56px;
-    font-weight:800;
+  /* ===== ANIMASI GACHA IQ ===== */
+.result-score{
+    font-size:56px; font-weight:800;
     background:linear-gradient(135deg,var(--primary),var(--accent));
-    -webkit-background-clip:text;
-    background-clip:text;
-    color:transparent;
-    margin:10px 0;
+    -webkit-background-clip:text; background-clip:text; color:transparent; margin:10px 0;
+    transition: transform 0.2s ease;
   }
-  .result-label{
-    font-size:16px;
-    font-weight:700;
-    color:var(--text);
-    margin-bottom:16px;
+.result-score.spin{
+    animation: gachaSpin 2s ease-out;
   }
-
-  .ad-slot.native-ad-slot{
-    min-height:auto;
-    border:none;
-    background:transparent;
-    padding:4px 0 0;
+  @keyframes gachaSpin{
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
   }
-  .hidden{display:none !important;}
-
+.result-label{ font-size:16px; font-weight:700; color:var(--text); margin-bottom:16px; }
+.hidden{display:none!important;}
   @media(max-width:480px){
-    .options{grid-template-columns:1fr;}
-    h1{font-size:22px;}
-    .ad-slot{width:100%;}
+.options{grid-template-columns:1fr;} h1{font-size:22px;}.ad-slot{width:100%;}
   }
 </style>
 </head>
 <body>
 
 <div class="app">
-
-  <!-- ===================== START SCREEN ===================== -->
   <div class="card hidden" id="startScreen">
     <div class="brain-icon">🧠</div>
     <h1>Tes IQ Online</h1>
-    <p class="subtitle">
-      Uji kemampuan logika, pola, dan daya analisamu hanya dalam 10 soal singkat.
-      Kerjakan dengan santai, jawab sesuai insting pertamamu, lalu lihat hasil skor IQ-mu di akhir tes!
-    </p>
+    <p class="subtitle">Uji kemampuan logika, pola, dan daya analisamu hanya dalam 10 soal singkat.</p>
     <div class="info-box">
       <p>✅ 10 soal logika &amp; pola gambar</p>
       <p>⏱️ Waktu pengerjaan sekitar 3-5 menit</p>
       <p>📊 Hasil langsung ditampilkan setelah selesai</p>
     </div>
     <button class="btn" id="startBtn">Mulai Tes IQ</button>
-
-    <!--
-      ================================================
-      TEMPAT IKLAN ADSTERRA SOCIAL BAR
-      Script ini hanya aktif selama user masih di
-      halaman awal (sebelum klik "Mulai Tes IQ").
-      Begitu tombol "Mulai Tes IQ" diklik, script ini
-      otomatis dihapus dari halaman lewat JS di bawah.
-      Ganti isi <script> di bawah dengan kode Social Bar
-      asli dari dashboard Adsterra kamu.
-      ================================================
-    -->
-    <div id="socialBarSlot">
-      <script src="https://pl30265997.effectivecpmnetwork.com/fb/0b/e6/fb0be6305c2093e28a1ddc1f70b7a9ef.js"></script>
-    </div>
   </div>
 
-  <!-- ===================== QUIZ SCREEN ===================== -->
   <div class="quiz-card hidden" id="quizScreen">
     <div class="progress-wrap">
       <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
@@ -287,12 +122,9 @@
     <div class="q-text" id="qText"></div>
     <div class="q-image" id="qImage"></div>
     <div class="options" id="qOptions"></div>
-
-    <!-- Slot iklan akan disisipkan otomatis lewat JS di soal 2, 5, dan 8 -->
     <div id="adSlotContainer"></div>
   </div>
 
-  <!-- ===================== RESULT SCREEN ===================== -->
   <div class="card hidden" id="resultScreen">
     <div class="brain-icon">🎉</div>
     <h1>Tes Selesai!</h1>
@@ -300,134 +132,37 @@
     <div class="result-score" id="resultScore">--</div>
     <div class="result-label" id="resultLabel"></div>
     <button class="btn" id="checkBtn">Cek Hasil IQ Saya</button>
+    <a href="https://fluffy-halva-e6e175.netlify.app/" class="btn hidden" id="hardBtn">Mau Coba Yang Lebih Sulit</a> <!-- UBAH 1: tambah hidden + id -->
   </div>
-
 </div>
 
-<!-- ===================== LOADING OVERLAY ===================== -->
 <div class="loading-overlay" id="loadingOverlay">
   <div class="spinner"></div>
-  <div class="loading-text" id="loadingText">Menganalisis jawabanmu...</div>
+  <div class="loading-text" id="loadingText">Mencari soal...</div>
 </div>
 
-<!--
-  =====================================================================
-  POPUNDER ADSTERRA
-  Script ini TIDAK dipasang statis di sini lagi. Popunder baru akan
-  disuntikkan lewat JavaScript setelah user klik tombol
-  "Cek Hasil IQ Saya" (lihat fungsi checkBtn di bagian bawah script).
-  =====================================================================
--->
-
 <script>
-  // ================== DATA SOAL ==================
   const questions = [
-    {
-      text: "Manakah gambar selanjutnya yang melanjutkan pola di bawah ini?",
-      img: `<svg viewBox="0 0 300 90" width="280">
-              <circle cx="30" cy="45" r="18" fill="#6c5ce7"/>
-              <rect x="80" y="27" width="36" height="36" fill="#00d2d3"/>
-              <circle cx="160" cy="45" r="18" fill="#6c5ce7"/>
-              <rect x="210" y="27" width="36" height="36" fill="#00d2d3"/>
-              <text x="270" y="55" font-size="30" fill="#999">?</text>
-            </svg>`,
-      options: ["Segitiga", "Lingkaran", "Kotak", "Bintang"]
-    },
-    {
-      text: "Berapakah angka selanjutnya dalam deret: 2, 4, 8, 16, ...?",
-      img: `<svg viewBox="0 0 260 70" width="260">
-              <text x="10" y="45" font-size="30" fill="#2d2d2d" font-weight="bold">2 · 4 · 8 · 16 · ?</text>
-            </svg>`,
-      options: ["24", "32", "20", "18"]
-    },
-    {
-      text: "Pilih gambar yang berbeda sendiri dari yang lain.",
-      img: `<svg viewBox="0 0 300 90" width="280">
-              <polygon points="30,20 45,60 15,60" fill="#6c5ce7"/>
-              <polygon points="110,20 125,60 95,60" fill="#6c5ce7"/>
-              <polygon points="190,20 205,60 175,60" fill="#6c5ce7"/>
-              <circle cx="260" cy="45" r="18" fill="#ff7675"/>
-            </svg>`,
-      options: ["Bentuk 1", "Bentuk 2", "Bentuk 3", "Bentuk 4 (lingkaran)"]
-    },
-    {
-      text: "Jika semua Bunga adalah Tanaman, dan sebagian Tanaman adalah Pohon, maka...",
-      img: `<svg viewBox="0 0 260 70" width="260">
-              <text x="10" y="35" font-size="16" fill="#2d2d2d">🌸 ⊂ Tanaman</text>
-              <text x="10" y="60" font-size="16" fill="#2d2d2d">Tanaman ⊃ 🌳 (sebagian)</text>
-            </svg>`,
-      options: [
-        "Semua Bunga pasti Pohon",
-        "Semua Pohon pasti Bunga",
-        "Belum tentu semua Bunga adalah Pohon",
-        "Bunga dan Pohon tidak berhubungan"
-      ]
-    },
-    {
-      text: "Lanjutkan pola rotasi bentuk berikut ini.",
-      img: `<svg viewBox="0 0 300 90" width="280">
-              <rect x="15" y="25" width="40" height="40" fill="#00d2d3" transform="rotate(0 35 45)"/>
-              <rect x="95" y="25" width="40" height="40" fill="#00d2d3" transform="rotate(45 115 45)"/>
-              <rect x="175" y="25" width="40" height="40" fill="#00d2d3" transform="rotate(90 195 45)"/>
-              <text x="255" y="55" font-size="30" fill="#999">?</text>
-            </svg>`,
-      options: ["Rotasi 135°", "Rotasi 0°", "Rotasi 45°", "Tidak berputar"]
-    },
-    {
-      text: "Manakah kata yang tidak sekelompok dengan yang lain?",
-      img: `<svg viewBox="0 0 260 70" width="260">
-              <text x="10" y="40" font-size="18" fill="#2d2d2d">Apel · Jeruk · Wortel · Mangga</text>
-            </svg>`,
-      options: ["Apel", "Jeruk", "Wortel", "Mangga"]
-    },
-    {
-      text: "Berapa banyak persegi yang bisa kamu hitung pada gambar berikut?",
-      img: `<svg viewBox="0 0 200 200" width="180">
-              <rect x="10" y="10" width="180" height="180" fill="none" stroke="#6c5ce7" stroke-width="4"/>
-              <line x1="100" y1="10" x2="100" y2="190" stroke="#6c5ce7" stroke-width="3"/>
-              <line x1="10" y1="100" x2="190" y2="100" stroke="#6c5ce7" stroke-width="3"/>
-            </svg>`,
-      options: ["4", "5", "8", "9"]
-    },
-    {
-      text: "Jika hari ini Rabu, maka 100 hari lagi jatuh pada hari apa?",
-      img: `<svg viewBox="0 0 260 70" width="260">
-              <text x="10" y="40" font-size="20" fill="#2d2d2d">📅 Rabu + 100 hari = ?</text>
-            </svg>`,
-      options: ["Senin", "Selasa", "Jumat", "Kamis"]
-    },
-    {
-      text: "Manakah bentuk yang melengkapi pola simetri berikut?",
-      img: `<svg viewBox="0 0 300 90" width="280">
-              <polygon points="30,15 50,45 30,75 10,45" fill="#ff7675"/>
-              <polygon points="110,15 130,45 110,75 90,45" fill="#ff7675"/>
-              <polygon points="190,15 210,45 190,75 170,45" fill="#ff7675"/>
-              <text x="255" y="55" font-size="30" fill="#999">?</text>
-            </svg>`,
-      options: ["Belah ketupat", "Segitiga", "Lingkaran", "Kotak"]
-    },
-    {
-      text: "Sebuah kereta menempuh 60 km dalam 45 menit. Berapa kecepatan rata-ratanya per jam?",
-      img: `<svg viewBox="0 0 260 70" width="260">
-              <text x="10" y="40" font-size="18" fill="#2d2d2d">🚄 60 km / 45 menit = ? km/jam</text>
-            </svg>`,
-      options: ["70 km/jam", "80 km/jam", "75 km/jam", "90 km/jam"]
-    }
+    { text: "Manakah gambar selanjutnya yang melanjutkan pola di bawah ini?", img: `<svg viewBox="0 0 300 90" width="280"><circle cx="30" cy="45" r="18" fill="#6c5ce7"/><rect x="80" y="27" width="36" height="36" fill="#00d2d3"/><circle cx="160" cy="45" r="18" fill="#6c5ce7"/><rect x="210" y="27" width="36" height="36" fill="#00d2d3"/><text x="270" y="55" font-size="30" fill="#999">?</text></svg>`, options: ["Segitiga", "Lingkaran", "Kotak", "Bintang"] },
+    { text: "Berapakah angka selanjutnya dalam deret: 2, 4, 8, 16,...?", img: `<svg viewBox="0 0 260 70" width="260"><text x="10" y="45" font-size="30" fill="#2d2d2d" font-weight="bold">2 · 4 · 8 · 16 ·?</text></svg>`, options: ["24", "32", "20", "18"] },
+    { text: "Pilih gambar yang berbeda sendiri dari yang lain.", img: `<svg viewBox="0 0 300 90" width="280"><polygon points="30,20 45,60 15,60" fill="#6c5ce7"/><polygon points="110,20 125,60 95,60" fill="#6c5ce7"/><polygon points="190,20 205,60 175,60" fill="#6c5ce7"/><circle cx="260" cy="45" r="18" fill="#ff7675"/></svg>`, options: ["Bentuk 1", "Bentuk 2", "Bentuk 3", "Bentuk 4 (lingkaran)"] },
+    { text: "Jika semua Bunga adalah Tanaman, dan sebagian Tanaman adalah Pohon, maka...", img: `<svg viewBox="0 0 260 70" width="260"><text x="10" y="35" font-size="16" fill="#2d2d2d">🌸 ⊂ Tanaman</text><text x="10" y="60" font-size="16" fill="#2d2d2d">Tanaman ⊃ 🌳 (sebagian)</text></svg>`, options: ["Semua Bunga pasti Pohon", "Semua Pohon pasti Bunga", "Belum tentu semua Bunga adalah Pohon", "Bunga dan Pohon tidak berhubungan"] },
+    { text: "Lanjutkan pola rotasi bentuk berikut ini.", img: `<svg viewBox="0 0 300 90" width="280"><rect x="15" y="25" width="40" height="40" fill="#00d2d3" transform="rotate(0 35 45)"/><rect x="95" y="25" width="40" height="40" fill="#00d2d3" transform="rotate(45 115 45)"/><rect x="175" y="25" width="40" height="40" fill="#00d2d3" transform="rotate(90 195 45)"/><text x="255" y="55" font-size="30" fill="#999">?</text></svg>`, options: ["Rotasi 135°", "Rotasi 0°", "Rotasi 45°", "Tidak berputar"] },
+    { text: "Manakah kata yang tidak sekelompok dengan yang lain?", img: `<svg viewBox="0 0 260 70" width="260"><text x="10" y="40" font-size="18" fill="#2d2d2d">Apel · Jeruk · Wortel · Mangga</text></svg>`, options: ["Apel", "Jeruk", "Wortel", "Mangga"] },
+    { text: "Berapa banyak persegi yang bisa kamu hitung pada gambar berikut?", img: `<svg viewBox="0 0 200 200" width="180"><rect x="10" y="10" width="180" height="180" fill="none" stroke="#6c5ce7" stroke-width="4"/><line x1="100" y1="10" x2="100" y2="190" stroke="#6c5ce7" stroke-width="3"/><line x1="10" y1="100" x2="190" y2="100" stroke="#6c5ce7" stroke-width="3"/></svg>`, options: ["4", "5", "8", "9"] },
+    { text: "Jika hari ini Rabu, maka 100 hari lagi jatuh pada hari apa?", img: `<svg viewBox="0 0 260 70" width="260"><text x="10" y="40" font-size="20" fill="#2d2d2d">📅 Rabu + 100 hari =?</text></svg>`, options: ["Senin", "Selasa", "Jumat", "Kamis"] },
+    { text: "Manakah bentuk yang melengkapi pola simetri berikut?", img: `<svg viewBox="0 0 300 90" width="280"><polygon points="30,15 50,45 30,75 10,45" fill="#ff7675"/><polygon points="110,15 130,45 110,75 90,45" fill="#ff7675"/><polygon points="190,15 210,45 190,75 170,45" fill="#ff7675"/><text x="255" y="55" font-size="30" fill="#999">?</text></svg>`, options: ["Belah ketupat", "Segitiga", "Lingkaran", "Kotak"] },
+    { text: "Sebuah kereta menempuh 60 km dalam 45 menit. Berapa kecepatan rata-ratanya per jam?", img: `<svg viewBox="0 0 260 70" width="260"><text x="10" y="40" font-size="18" fill="#2d2d2d">🚄 60 km / 45 menit =? km/jam</text></svg>`, options: ["70 km/jam", "80 km/jam", "75 km/jam", "90 km/jam"] }
   ];
 
-  // Nomor soal (1-indexed) yang menampilkan slot iklan SETELAH soal tsb dijawab benar posisinya
   const adAfterQuestion = [2, 5, 8];
-  // Nomor soal yang menampilkan Native Banner
   const nativeAfterQuestion = [3, 6, 9];
-
   let currentIndex = 0;
-  let answeredCount = 0;
 
   const startScreen = document.getElementById('startScreen');
   const quizScreen = document.getElementById('quizScreen');
   const resultScreen = document.getElementById('resultScreen');
   const loadingOverlay = document.getElementById('loadingOverlay');
-
   const qNumber = document.getElementById('qNumber');
   const qText = document.getElementById('qText');
   const qImage = document.getElementById('qImage');
@@ -435,157 +170,91 @@
   const progressFill = document.getElementById('progressFill');
   const progressLabel = document.getElementById('progressLabel');
   const adSlotContainer = document.getElementById('adSlotContainer');
+  const resultScoreEl = document.getElementById('resultScore');
+  const hardBtn = document.getElementById('hardBtn'); // UBAH 2: ambil elemen tombol
 
-  // Loading 3 detik saat halaman pertama kali dibuka, biar Social Bar sempat tampil dulu
-  document.getElementById('loadingText').textContent = 'Memuat halaman...';
   loadingOverlay.classList.add('active');
-  setTimeout(() => {
-    loadingOverlay.classList.remove('active');
-    document.getElementById('loadingText').textContent = 'Menganalisis jawabanmu...';
-    startScreen.classList.remove('hidden');
-  }, 3000);
+  setTimeout(() => { loadingOverlay.classList.remove('active'); startScreen.classList.remove('hidden'); }, 3000);
 
   document.getElementById('startBtn').addEventListener('click', () => {
-    // Hapus Social Bar begitu tes dimulai, agar hanya tampil di halaman awal
-    const socialBar = document.getElementById('socialBarSlot');
-    if (socialBar) socialBar.remove();
-
-    startScreen.classList.add('hidden');
-    document.getElementById('loadingText').textContent = 'Menyiapkan soal tes...';
-    loadingOverlay.classList.add('active');
-
-    setTimeout(() => {
-      loadingOverlay.classList.remove('active');
-      document.getElementById('loadingText').textContent = 'Menganalisis jawabanmu...';
-      quizScreen.classList.remove('hidden');
-      renderQuestion();
-    }, 3000);
+    startScreen.classList.add('hidden'); loadingOverlay.classList.add('active');
+    setTimeout(() => { loadingOverlay.classList.remove('active'); quizScreen.classList.remove('hidden'); renderQuestion(); }, 3000);
   });
 
   function createBannerAdNode(id){
-    const div = document.createElement('div');
-    div.className = 'ad-slot';
-    div.id = 'adSlot' + id;
-
-    const s1 = document.createElement('script');
-    s1.type = 'text/javascript';
-    s1.text = `
-      atOptions = {
-        'key' : '5d0ee537661994dd6f2ca960d890d37e',
-        'format' : 'iframe',
-        'height' : 250,
-        'width' : 300,
-        'params' : {}
-      };
-    `;
-
-    const s2 = document.createElement('script');
-    s2.type = 'text/javascript';
-    s2.src = 'https://www.highperformanceformat.com/5d0ee537661994dd6f2ca960d890d37e/invoke.js';
-
-    div.appendChild(s1);
-    div.appendChild(s2);
-    return div;
+    const div = document.createElement('div'); div.className = 'ad-slot'; div.id = 'adSlot' + id;
+    const s1 = document.createElement('script'); s1.type = 'text/javascript';
+    s1.text = `atOptions = {'key' : '5d0ee537661994dd6f2ca960d890d37e','format' : 'iframe','height' : 250,'width' : 300,'params' : {}};`;
+    const s2 = document.createElement('script'); s2.type = 'text/javascript'; s2.src = 'https://www.highperformanceformat.com/5d0ee537661994dd6f2ca960d890d37e/invoke.js';
+    div.appendChild(s1); div.appendChild(s2); return div;
   }
-
+  function createSocialBarNode(){
+    const div = document.createElement('div'); div.id = 'socialBarQ10';
+    const script = document.createElement('script'); script.src = 'https://pl30265997.effectivecpmnetwork.com/fb/0b/e6/fb0be6305c2093e28a1ddc1f70b7a9ef.js';
+    div.appendChild(script); return div;
+  }
   function createNativeAdNode(id){
-    const div = document.createElement('div');
-    div.className = 'ad-slot native-ad-slot';
-    div.id = 'nativeAdSlot' + id;
-
-    const container = document.createElement('div');
-    container.id = 'container-05c24dcc71d8f7fc3e6a3c51482a7e8e';
-
-    const script = document.createElement('script');
-    script.async = true;
-    script.setAttribute('data-cfasync', 'false');
-    script.src = 'https://pl30342225.effectivecpmnetwork.com/05c24dcc71d8f7fc3e6a3c51482a7e8e/invoke.js';
-
-    div.appendChild(container);
-    div.appendChild(script);
-    return div;
+    const div = document.createElement('div'); div.className = 'ad-slot native-ad-slot'; div.id = 'nativeAdSlot' + id;
+    const container = document.createElement('div'); container.id = 'container-05c24dcc71d8f7fc3e6a3c51482a7e8e';
+    const script = document.createElement('script'); script.async = true; script.setAttribute('data-cfasync', 'false'); script.src = 'https://pl30342225.effectivecpmnetwork.com/05c24dcc71d8f7fc3e6a3c51482a7e8e/invoke.js';
+    div.appendChild(container); div.appendChild(script); return div;
   }
 
   function renderQuestion(){
-    const q = questions[currentIndex];
-    const qNum = currentIndex + 1;
-
-    qNumber.textContent = `SOAL ${qNum}`;
-    qText.textContent = q.text;
-    qImage.innerHTML = q.img;
-    progressFill.style.width = `${(qNum / questions.length) * 100}%`;
-    progressLabel.textContent = `${qNum} / ${questions.length}`;
-
+    const q = questions[currentIndex]; const qNum = currentIndex + 1;
+    qNumber.textContent = `SOAL ${qNum}`; qText.textContent = q.text; qImage.innerHTML = q.img;
+    progressFill.style.width = `${(qNum / questions.length) * 100}%`; progressLabel.textContent = `${qNum} / ${questions.length}`;
     qOptions.innerHTML = '';
-    q.options.forEach(opt => {
-      const btn = document.createElement('div');
-      btn.className = 'option';
-      btn.textContent = opt;
-      btn.addEventListener('click', () => selectAnswer(btn));
-      qOptions.appendChild(btn);
-    });
-
-    // Tampilkan slot iklan sesuai nomor soal
+    q.options.forEach(opt => { const btn = document.createElement('div'); btn.className = 'option'; btn.textContent = opt; btn.addEventListener('click', () => selectAnswer(btn)); qOptions.appendChild(btn); });
     adSlotContainer.innerHTML = '';
-    if (adAfterQuestion.includes(qNum)) {
-      adSlotContainer.appendChild(createBannerAdNode(qNum));
-    } else if (nativeAfterQuestion.includes(qNum)) {
-      adSlotContainer.appendChild(createNativeAdNode(qNum));
-    }
+    if (adAfterQuestion.includes(qNum)) { adSlotContainer.appendChild(createBannerAdNode(qNum)); }
+    else if (nativeAfterQuestion.includes(qNum)) { adSlotContainer.appendChild(createNativeAdNode(qNum)); }
+    else if (qNum === questions.length) { adSlotContainer.appendChild(createSocialBarNode()); }
   }
 
   function selectAnswer(btnEl){
-    // cegah klik ganda
-    document.querySelectorAll('.option').forEach(o => o.style.pointerEvents = 'none');
-    btnEl.classList.add('selected');
-    answeredCount++;
-
-    // Tampilkan loading 3 detik di tengah layar
+    document.querySelectorAll('.option').forEach(o => o.style.pointerEvents = 'none'); btnEl.classList.add('selected');
     loadingOverlay.classList.add('active');
-
-    setTimeout(() => {
-      loadingOverlay.classList.remove('active');
-      currentIndex++;
-      if (currentIndex < questions.length) {
-        renderQuestion();
-        document.querySelectorAll('.option').forEach(o => o.style.pointerEvents = 'auto');
-      } else {
-        showResult();
-      }
-    }, 3000);
+    setTimeout(() => { loadingOverlay.classList.remove('active'); currentIndex++;
+      if (currentIndex < questions.length) { renderQuestion(); document.querySelectorAll('.option').forEach(o => o.style.pointerEvents = 'auto'); }
+      else { showResult(); } }, 3000);
   }
 
-  function showResult(){
-    quizScreen.classList.add('hidden');
-    resultScreen.classList.remove('hidden');
+  function showResult(){ quizScreen.classList.add('hidden'); resultScreen.classList.remove('hidden'); }
+
+  // FUNGSI ANIMASI GACHA
+  function animateScore(finalScore){
+    hardBtn.classList.add('hidden'); // sembunyiin dulu
+    let current = 70;
+    const interval = setInterval(() => {
+      current += Math.floor(Math.random() * 10) + 5;
+      if(current > 140) current = 70;
+      resultScoreEl.textContent = current;
+    }, 50);
+
+    setTimeout(() => {
+      clearInterval(interval);
+      resultScoreEl.textContent = finalScore;
+      resultScoreEl.classList.add('spin');
+      setTimeout(() => {
+        resultScoreEl.classList.remove('spin');
+        hardBtn.classList.remove('hidden'); // UBAH 3: munculin pas udah selesai
+      }, 500);
+    }, 2000);
   }
 
   document.getElementById('checkBtn').addEventListener('click', () => {
-    // ============================================================
-    // TRIGGER POPUNDER ADSTERRA DI SINI
-    // Script popunder baru disuntikkan sekarang, saat tombol ini
-    // diklik pertama kali — bukan lagi dari klik pertama di halaman.
-    // ============================================================
     const existingPop = document.getElementById('popunderScript');
-    if (!existingPop) {
-      const popScript = document.createElement('script');
-      popScript.id = 'popunderScript';
-      popScript.src = 'https://pl30342114.effectivecpmnetwork.com/41/1c/5f/411c5f6a71d6f609201704c7b6c92232.js';
-      document.body.appendChild(popScript);
-    }
+    if (!existingPop) { const popScript = document.createElement('script'); popScript.id = 'popunderScript'; popScript.src = 'https://pl30342114.effectivecpmnetwork.com/41/1c/5f/411c5f6a71d6f609201704c7b6c92232.js'; document.body.appendChild(popScript); }
 
-    const score = Math.floor(85 + Math.random() * 45); // skor acak 85-130 untuk simulasi
-    let label = '';
-    if (score < 90) label = 'Di bawah rata-rata';
-    else if (score < 110) label = 'Rata-rata';
-    else if (score < 120) label = 'Di atas rata-rata';
-    else label = 'Sangat Cerdas!';
+    const score = Math.floor(85 + Math.random() * 45);
+    let label = ''; if (score < 90) label = 'Di bawah rata-rata'; else if (score < 110) label = 'Rata-rata'; else if (score < 120) label = 'Di atas rata-rata'; else label = 'Sangat Cerdas!';
 
-    document.getElementById('resultScore').textContent = score;
+    animateScore(score); // animasi jalan
+
     document.getElementById('resultLabel').textContent = label;
     document.getElementById('checkBtn').classList.add('hidden');
   });
 </script>
-
 </body>
 </html>
