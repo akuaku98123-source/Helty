@@ -247,7 +247,7 @@
 <div class="app">
 
   <!-- ===================== START SCREEN ===================== -->
-  <div class="card" id="startScreen">
+  <div class="card hidden" id="startScreen">
     <div class="brain-icon">🧠</div>
     <h1>Tes IQ Online</h1>
     <p class="subtitle">
@@ -435,6 +435,15 @@
   const progressFill = document.getElementById('progressFill');
   const progressLabel = document.getElementById('progressLabel');
   const adSlotContainer = document.getElementById('adSlotContainer');
+
+  // Loading 3 detik saat halaman pertama kali dibuka, biar Social Bar sempat tampil dulu
+  document.getElementById('loadingText').textContent = 'Memuat halaman...';
+  loadingOverlay.classList.add('active');
+  setTimeout(() => {
+    loadingOverlay.classList.remove('active');
+    document.getElementById('loadingText').textContent = 'Menganalisis jawabanmu...';
+    startScreen.classList.remove('hidden');
+  }, 3000);
 
   document.getElementById('startBtn').addEventListener('click', () => {
     // Hapus Social Bar begitu tes dimulai, agar hanya tampil di halaman awal
